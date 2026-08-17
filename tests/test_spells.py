@@ -1,10 +1,12 @@
 import pytest
+from dndgame.character import Character
 from dndgame.spells import Spell, SpellBook
 
 
 def test_spell_creation():
     """Test spell initialization with all attributes."""
     spell = Spell("Fireball", 3, "Evocation", 8)
+
     assert spell.name == "Fireball"
     assert spell.level == 3
     assert spell.school == "Evocation"
@@ -14,6 +16,7 @@ def test_spell_creation():
 def test_spellbook_creation():
     """Test spellbook initialization."""
     spellbook = SpellBook()
+
     assert isinstance(spellbook.spells, list)
     assert len(spellbook.spells) == 0
 
@@ -24,6 +27,7 @@ def test_add_spell():
     spell = Spell("Magic Missile", 1, "Evocation", 3)
 
     spellbook.add_spell(spell)
+
     assert len(spellbook.spells) == 1
     assert spellbook.spells[0] == spell
 
@@ -32,7 +36,6 @@ def test_get_available_spells():
     """Test filtering spells by level."""
     spellbook = SpellBook()
 
-    # Add spells of different levels
     spells = [
         Spell("Magic Missile", 1, "Evocation", 3),
         Spell("Fireball", 3, "Evocation", 8),
@@ -43,7 +46,6 @@ def test_get_available_spells():
     for spell in spells:
         spellbook.add_spell(spell)
 
-    # Test filtering
     level_1_spells = spellbook.get_available_spells(1)
     assert len(level_1_spells) == 2
     assert all(spell.level <= 1 for spell in level_1_spells)
@@ -54,15 +56,46 @@ def test_get_available_spells():
 
 
 def test_empty_spellbook_available_spells():
-    """Test getting available spells from empty spellbook."""
+    """Test getting available spells from an empty spellbook."""
     spellbook = SpellBook()
+
     available = spellbook.get_available_spells(1)
+
     assert len(available) == 0
 
 
 def test_spell_cast():
-    """Test spell cast method (currently a placeholder)."""
+    """Test that casting a spell damages the target."""
+    caster = Character("Wizard", "Human", 10)
+    target = Character("Goblin", "Human", 10)
+
+    caster.stats = {
+        "STR": 10,
+        "DEX": 10,
+        "CON": 10,
+        "INT": 10,
+        "WIS": 10,
+        "CHA": 10,
+    }
+
+    target.stats = {
+        "STR": 10,
+        "DEX": 10,
+        "CON": 10,
+        "INT": 10,
+        "WIS": 10,
+        "CHA": 10,
+    }
+
+    caster.max_hp = 10
+    caster.hp = 10
+
+    target.max_hp = 10
+    target.hp = 10
+
     spell = Spell("Test Spell", 1, "Test", 1)
-    # Since cast() is currently a placeholder that does nothing,
-    # we just verify it can be called without raising an exception
-    spell.cast(None, None)
+
+    damage = spell.cast(caster, target)
+
+    assert damage == 1
+    assert target.hp == 9
