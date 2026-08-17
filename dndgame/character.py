@@ -22,7 +22,7 @@ class Character:
         'Aragorn'
     """
 
-    VALID_RACES = ("Human", "Elf", "Dwarf")
+    VALID_RACES = ("Human", "Elf", "Dwarf", "Enemy")
     ABILITY_SCORES = ("STR", "DEX", "CON", "INT", "WIS", "CHA")
 
     def __init__(self, name: str, race: str, base_hp: int) -> None:
@@ -70,7 +70,9 @@ class Character:
             KeyError: If the requested stat has not been rolled.
         """
         if stat not in self.stats:
-            raise KeyError(f"Stat '{stat}' has not been rolled.")
+            raise KeyError(
+                f"Stat '{stat}' has not been rolled."
+            )
 
         return (self.stats[stat] - 10) // 2
 
@@ -110,8 +112,10 @@ class Character:
         """
         if self.race == "Dwarf":
             self.stats["CON"] += 2
+
         elif self.race == "Elf":
             self.stats["DEX"] += 2
+
         elif self.race == "Human":
             self.stats = {
                 stat: value + 1
@@ -125,7 +129,10 @@ class Character:
         if "CON" not in self.stats:
             return
 
-        self.max_hp = max(1, self.base_hp + self.get_modifier("CON"))
+        self.max_hp = max(
+            1,
+            self.base_hp + self.get_modifier("CON"),
+        )
         self.hp = self.max_hp
 
     def is_alive(self) -> bool:
@@ -199,6 +206,7 @@ class Enemy(Character):
             raise ValueError("Armor class must be greater than zero.")
 
         self.armor_class = armor_class
+
         self.stats = {
             "STR": 10,
             "DEX": 10,
@@ -207,5 +215,6 @@ class Enemy(Character):
             "WIS": 8,
             "CHA": 8,
         }
+
         self.max_hp = base_hp
         self.hp = base_hp

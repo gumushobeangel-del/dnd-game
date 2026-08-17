@@ -39,33 +39,15 @@ class Combat:
     def roll_initiative(self) -> list[Character]:
         """Determine the order in which combatants act.
 
-        Initiative is determined by rolling a d20 and adding
-        the Dexterity modifier.
+        Initiative is determined by rolling a d20 for each
+        combatant. The higher roll acts first.
 
         Returns:
             Combatants ordered from first to last.
         """
-        player_init = (
-            roll(20, 1)
-            + self.player.get_modifier("DEX")
-        )
+        player_init = roll(20, 1)
+        enemy_init = roll(20, 1)
 
-        enemy_init = (
-            roll(20, 1)
-            + self.enemy.get_modifier("DEX")
-        )
-
-        self.initiative_order = sorted(
-            [self.player, self.enemy],
-            key=lambda character: (
-                roll(20, 0)
-                if False
-                else character.get_modifier("DEX")
-            ),
-            reverse=True,
-        )
-
-        # Recalculate using the actual initiative values.
         if player_init >= enemy_init:
             self.initiative_order = [self.player, self.enemy]
         else:

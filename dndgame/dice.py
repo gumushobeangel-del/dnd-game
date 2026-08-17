@@ -2,23 +2,7 @@ import random
 
 
 def roll(dice_type: int, number_of_dice: int) -> int:
-    """Roll one or more dice and return their total.
-
-    Args:
-        dice_type: Number of sides on each die.
-        number_of_dice: Number of dice to roll.
-
-    Returns:
-        The sum of all dice rolls.
-
-    Raises:
-        ValueError: If either argument is less than or equal to zero.
-
-    Example:
-        >>> result = roll(6, 3)
-        >>> 3 <= result <= 18
-        True
-    """
+    """Roll one or more dice and return their total."""
     if dice_type <= 0:
         raise ValueError("Dice type must be greater than zero.")
 
@@ -41,14 +25,7 @@ def roll(dice_type: int, number_of_dice: int) -> int:
 
 
 def roll_with_advantage(dice_type: int) -> int:
-    """Roll a die twice and return the highest result.
-
-    Args:
-        dice_type: Number of sides on the die.
-
-    Returns:
-        The higher of the two rolls.
-    """
+    """Roll a die twice and return the highest result."""
     roll1 = roll(dice_type, 1)
     roll2 = roll(dice_type, 1)
 
@@ -56,14 +33,7 @@ def roll_with_advantage(dice_type: int) -> int:
 
 
 def roll_with_disadvantage(dice_type: int) -> int:
-    """Roll a die twice and return the lowest result.
-
-    Args:
-        dice_type: Number of sides on the die.
-
-    Returns:
-        The lower of the two rolls.
-    """
+    """Roll a die twice and return the lowest result."""
     roll1 = roll(dice_type, 1)
     roll2 = roll(dice_type, 1)
 
